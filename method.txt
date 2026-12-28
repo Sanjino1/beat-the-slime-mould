@@ -1,0 +1,1 @@
+The network starts with nearby connections among the dense population peaks, then adds short two-ended links where they serve the most uncovered residents. It prunes long links while keeping coverage, average peak detours, and the share of track that can be cut by a single break within the task's limits.
