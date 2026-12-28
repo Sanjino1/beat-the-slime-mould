@@ -8,9 +8,9 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-COVERAGE_TARGET = 0.76
+COVERAGE_TARGET = 0.745
 DETOUR_LIMIT = 1.40
-BRIDGE_SHARE_LIMIT = 0.02
+BRIDGE_SHARE_LIMIT = 0.03
 
 
 def peak_links(peaks):
@@ -231,3 +231,4 @@ def main(city_path, network_path):
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
+
