@@ -8,8 +8,8 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-COVERAGE_TARGET = 0.745
-DETOUR_LIMIT = 1.40
+COVERAGE_TARGET = 0.760
+DETOUR_LIMIT = 1.45
 BRIDGE_SHARE_LIMIT = 0.03
 
 
