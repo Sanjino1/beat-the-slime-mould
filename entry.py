@@ -22,7 +22,7 @@ def peak_links(peaks):
 
     edges = set()
     tree = cKDTree(points)
-    _, indices = tree.query(points, k=min(4, count))
+    _, indices = tree.query(points, k=min(3, count))
     if indices.ndim == 1:
         indices = indices[:, None]
     for source, row in enumerate(indices):
@@ -33,7 +33,7 @@ def peak_links(peaks):
                 continue
             edges.add(tuple(sorted((source, target))))
             added += 1
-            if added == 3:
+            if added == 2:
                 break
 
     graph = nx.Graph()
@@ -134,7 +134,7 @@ def add_population_links(population, points, edges):
     """Add short two-ended loops where the current network misses many people."""
     additions = []
     coverage = population_coverage(population, points, edges)
-    for _ in range(64):
+    for _ in range(128):
         if coverage >= COVERAGE_TARGET:
             break
 
@@ -231,4 +231,3 @@ def main(city_path, network_path):
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
-
